@@ -1,11 +1,11 @@
 ---
 title: "Kubernetes Security: 2026 Stable Features & 2027 Preview"
-date: 2026-12-01T09:00:00Z
+date: 2026-12-04T08:00:00Z
 tags: ["kubernetes", "cybersecurity", "devsecops", "container-security", "cloud-native"]
 author: "Matteo Bisi"
 showToc: true
 TocOpen: false
-draft: true
+draft: false
 hidemeta: false
 comments: false
 description: "Every Kubernetes security feature that reached stable in 2026, scored against last year's predictions, plus the alpha and beta work that should land in 2027."
@@ -49,7 +49,7 @@ Eight features in last year's table. Four reached stable, two advanced a stage w
 | :--- | :--- | :--- | :--- |
 | CSI driver SA tokens via secrets | [KEP-5538](https://github.com/kubernetes/enhancements/issues/5538) | Alpha new | **GA in v1.36** |
 | User namespaces for Pods | [KEP-127](https://github.com/kubernetes/enhancements/issues/127) | Beta on by default | **GA in v1.36** |
-| Image volumes | [KEP-4639](https://github.com/kubernetes/enhancements/issues/4639) | Beta promoted | **Stable in v1.36** |
+| Image volumes | [KEP-4639](https://github.com/kubernetes/enhancements/issues/4639) | Beta promoted | **GA in v1.36** |
 | Pod certificates for mTLS | [KEP-4317](https://github.com/kubernetes/enhancements/issues/4317) | Beta promoted | **GA in v1.37** |
 | Constrained impersonation | [KEP-5284](https://github.com/kubernetes/enhancements/issues/5284) | Alpha new | Beta in v1.36, not GA yet, issue marked rotten |
 | User namespaces for HostNetwork Pods | [KEP-5607](https://github.com/kubernetes/enhancements/issues/5607) | Alpha new | Beta, gated behind NodeDeclaredFeatures |
@@ -58,7 +58,9 @@ Eight features in last year's table. Four reached stable, two advanced a stage w
 
 Four out of eight is a decent hit rate for a one-year horizon in Kubernetes. The two that only advanced a stage followed the normal path: a feature usually spends a release at Beta collecting field feedback before it is allowed to graduate.
 
-The two that did not move are worth naming. Robust image pull authorization (KEP-2535, officially "Ensure secret pulled images") is the one I would most like to see finished, because the gap it closes is real: a kubelet that trusts credentials stored at pull time keeps working from cache even after the credential is revoked. To be fair, it is not abandoned. Fresh code and KEP updates are in flight for v1.38; the stage simply has not moved. Kubelet serving certificate validation (KEP-4872) is also still at Alpha, though the issue now carries explicit targets: beta in v1.38 and stable in v1.39. The `lifecycle/rotten` label, one step beyond stale, sits on Constrained impersonation (KEP-5284), parked at Beta since v1.36. If they are still stuck next year, I will say so again, more loudly.
+The two that did not move are worth naming. Robust image pull authorization (KEP-2535, officially "Ensure secret pulled images") is the one I would most like to see finished, because the gap it closes is real: a kubelet that trusts credentials stored at pull time keeps working from cache even after the credential is revoked. To be fair, it is not abandoned. Fresh code and KEP updates are in flight for v1.38; the stage simply has not moved.
+
+Kubelet serving certificate validation (KEP-4872) is also still at Alpha, though the issue now carries explicit targets: beta in v1.38 and stable in v1.39. The `lifecycle/rotten` label, one step beyond stale, sits on Constrained impersonation (KEP-5284), parked at Beta since v1.36. If they are still stuck next year, I will say so again, more loudly.
 
 ---
 
