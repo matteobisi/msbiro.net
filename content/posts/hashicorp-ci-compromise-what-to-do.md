@@ -5,7 +5,7 @@ tags: ["supply-chain-security", "cybersecurity", "devsecops", "terraform", "vaul
 author: "Matteo Bisi"
 showToc: true
 TocOpen: false
-draft: false
+draft: true
 hidemeta: false
 comments: false
 description: "HashiCorp paused new releases after malicious activity in its CI systems. What the public record actually shows, what it does not, and the checks worth running this week."
