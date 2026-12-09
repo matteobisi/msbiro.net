@@ -1,14 +1,14 @@
 ---
-title: "HashiCorp CI Compromise: Signing Keys, Two Bots, and What Terraform Users Should Do"
-date: 2026-12-08T15:30:00Z
-tags: ["supply-chain-security", "cybersecurity", "devsecops", "terraform", "vault", "code-signing"]
+title: "HashiCorp CI Compromise: What Leaders Should Take Away"
+date: 2026-12-09T08:00:00Z
+tags: ["supply-chain-security", "cybersecurity", "devsecops", "secrets-management", "open-source", "cloud-native"]
 author: "Matteo Bisi"
 showToc: true
 TocOpen: false
-draft: true
+draft: false
 hidemeta: false
 comments: false
-description: "HashiCorp paused new releases after malicious activity in its CI systems. What the public record actually shows, what it does not, and the checks worth running this week."
+description: "HashiCorp paused releases after malicious activity reached its CI and signing systems. A high-level briefing for leaders on HCSEC-2026-64, the business and ecosystem impact, and the lessons for the OpenBao community."
 keywords: [
   "HCSEC-2026-64", "HashiCorp CI compromise", "HashiCorp security update",
   "Terraform provider supply chain", "code signing credentials", "Signore signing service",
@@ -37,129 +37,75 @@ editPost:
     appendFilePath: true
 ---
 
-On 5 December 2026 HashiCorp identified malicious activity in its continuous integration systems and started an investigation. Two days later it published [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) and, as a precaution, restricted new software releases while it rotates potentially affected signing credentials.
+On 5 December 2026 HashiCorp identified malicious activity in its continuous integration systems and began containment. Two days later it published security bulletin [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) and, as a precaution, restricted new software releases while it identifies and rotates potentially affected signing and build credentials.
 
-That is a heavy lever for a company whose products sit under most of the cloud native stack. Terraform provisions the infrastructure, Vault holds the secrets, and the providers people pull every day come from a registry HashiCorp signs. When the pipeline that signs those artefacts is in question, every `terraform init` in every pipeline is a small act of faith.
-
-What follows is what the public record actually supports, where the gaps are, and the checks I would run this week. It is not a breach post mortem, because the company has not published one yet.
+This post is the short, high-level read for technology and business leaders. It points to the official bulletin as the authoritative, detailed account of what happened, including the indicators of compromise and the vendor's recommended precautions, rather than reproducing every technical finding. Independent researchers have also reconstructed the attack from public records, and I link that analysis at the end for readers who want the forensics. The strategic picture matters more than the individual indicators, and it matters well beyond HashiCorp.
 
 ---
 
-## What HashiCorp has confirmed
+## What happened, in plain terms
 
-The official bulletin is short and carefully worded. The confirmed points:
+HashiCorp says attackers abused its own automation accounts to run workflow code inside CI. That code reached build and release credentials, and some signing and registry material ended up in downloadable build artefacts. The merge and release gates held. Nothing was merged, no tags moved and no release shipped.
 
-- Malicious activity was identified in CI systems on 5 December 2026, and containment steps were taken.
-- The investigation covers possible unauthorized access to credentials used in building, signing, and distributing software, plus any impact on published releases.
-- **No evidence, so far, that published community or enterprise releases were compromised.**
-- New releases are restricted until validation and credential rotation are complete.
-- Affected credentials are being identified and rotated.
-
-The bulletin also ships five indicators and four precautions. Both lists are worth copying into a ticket rather than a browser bookmark:
-
-| Type | Indicator |
-| :--- | :--- |
-| IP | `154.192.25[.]245` |
-| IP | `32.197.127[.]15` |
-| IP | `84.75.40[.]249` |
-| Domain | `euploading[.]com` |
-| Domain | `app.lhr[.]life` |
-
-The precautions: review activity logs for those indicators, pin Terraform dependencies with lock files, take providers only from official channels such as the Terraform Registry, and temporarily avoid automated upgrades of Terraform, providers, and other HashiCorp software.
-
-Note the shape of that advice. It is defensive and it buys time. It is not an all clear, and it does not tell you whether your specific version is safe. It tells you to stop adding new inputs to a pipeline whose trust chain is under review.
+Two points matter for leaders. First, there is no evidence that published releases were compromised and no evidence that secrets inside customers' own Vault deployments were accessed. The exposed credentials belong to HashiCorp's build environment, not to customers. Second, the investigation is still open, so no evidence currently means not yet found. It is not an all clear.
 
 ---
 
-## What the researchers reconstructed
+## Why it matters for the business
 
-The Hacker News [published a detailed account](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html) drawing on Aikido Security, SafeDep, and StepSecurity, all working from public GitHub records. The picture that emerges is more interesting than a generic "CI was hacked" story, because the attack used the company's own automation.
+Much of the immediate cost lands on HashiCorp's customers rather than on HashiCorp itself. The release freeze slows upgrades and patches across a very large installed base. Every downstream organisation must decide whether to hold automated updates, how much to trust newly pulled artefacts and how long to wait for the vendor to close the case. For regulated organisations, the event falls squarely under third party and ICT risk expectations in frameworks such as DORA and NIS2, which demand supplier communication, due diligence and evidence of resilience. Reputation is part of the price as well, even if the final outcome is clean.
 
-Two automation accounts, `hc-github-team-secure-vault-core` and `hashibot-web`, pushed branches into 12 GitHub repositories, including Vault, Packer, and the Terraform providers for AWS, Google Cloud, and Azure. Those branches carried workflow and test code designed to read repository secrets and either send them out or write them into workflow artifacts and job logs.
-
-The key numbers, all from public records:
-
-- About six hours of activity on Saturday.
-- 25 malicious files across 29 commits, tied to more than 80 workflow runs.
-- Secrets reached attacker controlled servers from four repositories: `vault`, `terraform-provider-azurerm`, `go-discover`, and `enos`.
-- Nothing was merged. Three pull requests were closed unmerged, and the bots deleted the branches within minutes.
-- GitHub blocked several runs and flagged the most obvious secret stealing pattern. The attacker changed technique six times in roughly 80 minutes, adapting within about two minutes of each block.
-- A check of 30 GitHub Actions repositories found no tag pushes, no tag moves, and no new releases during the window.
-
-The detail that should make platform teams sit up is what landed in the artifacts. A malicious job in the Google Cloud provider repository wrote release and signing material into downloadable workflow artifacts, including client credentials for the `Signore` signing service, production and staging release keys, and a token used to sync providers to the Terraform Registry.
-
-That is not a random secret sweep. That is the set of credentials that turns a repository into a trusted distribution channel.
+One thing deserves credit. A public bulletin, a precautionary pause and visible credential rotation are responsible stewardship, not weakness. The hard part for leaders is the open investigation. Uncertainty peaks between first detection and final rotation with a confirmed clean bill, and that uncertainty is what justifies the temporary precautions below.
 
 ---
 
-## The part that is still unknown, and why it matters
+## What to do while the investigation is open
 
-Three questions remain open, and the public record cannot answer them:
+The bulletin's precautions are short, defensive and temporary. In executive terms, while HashiCorp investigates:
 
-**Who downloaded the artifacts.** The artifacts have expired, and GitHub does not expose download history for them. So misuse cannot be ruled out from the outside, and it also cannot be confirmed. Only internal logs can settle it, which is exactly what HashiCorp says it is doing.
+- Pause automated upgrades of Terraform, providers and other HashiCorp tooling, including Renovate or Dependabot style update bots.
+- Pin versions from official channels such as the Terraform Registry, and keep dependency lock files committed so known good artefacts stay pinned.
+- Check CI and registry egress logs against the bulletin indicators where retention allows, and treat missing retention as a gap to fix separately.
+- Treat versions first pulled during the window as unverified until HashiCorp confirms rotation and release integrity.
 
-**How the two bot accounts were taken over.** Nothing in the researchers' public record reviews explains initial access. Automation accounts are attractive because they usually carry long lived tokens and broad write scope, and are rarely the thing a security team watches at 02:00.
-
-**Whether anything reached private repositories.** One attack wave referenced a branch in the private `vault-enterprise` repository and the run failed instantly. Either the attacker created that branch or expected to be able to. Public data cannot distinguish the two, which is a good reminder that private repository names are not secrets, only their contents are.
-
-Also worth stating plainly, because it gets lost in the noise: **none of the exposed credentials belong to customers.** They are HashiCorp CI environment credentials. Nothing in the public findings involves the secrets an organization stores in its own Vault servers. If you run Vault, this incident does not mean your data was read. It means the supply chain that delivers your upgrades is being audited.
-
----
-
-## A lock file protects what you already trust
-
-The bulletin's Terraform advice deserves a paragraph of its own, because it is easy to follow mechanically and misunderstand structurally.
-
-A dependency lock file records checksums for each selected provider version. Terraform refuses to install a package that does not match a recorded checksum. So a lock file pins the exact artefacts your team has already validated and run in production. That is real protection against a provider being swapped under you.
-
-What it does not do is establish trust in something new. When you upgrade a provider, Terraform records fresh checksums for the new version. If that version was signed with a key an attacker had touched, the checksum you just recorded is a faithful hash of a poisoned artefact. The lock file becomes a receipt for the wrong thing.
-
-So the correct reading of the advice is: **freeze now, and treat every new provider version pulled during the investigation window as unverified until HashiCorp says otherwise.** That is a difference between "my lock file prevents this" and "my lock file prevents silent drift while I wait".
+These steps buy time. They do not declare any specific version unsafe. Resume normal upgrades once HashiCorp closes the investigation and updates the bulletin, not after the first quiet day.
 
 ---
 
-## What I would do this week
+## What it represents for the ecosystem
 
-Ordered by how much it reduces risk per hour of work. None of this requires touching production.
+HashiCorp sits underneath a large share of the cloud native stack. Terraform provisions infrastructure, Vault guards secrets and the provider registry is signed and delivered through HashiCorp's pipeline. When that signing machinery is questioned, every automated pull becomes a shared trust decision repeated across thousands of companies. An event at this layer is systemic, not one vendor's isolated problem.
 
-**1. Stop automated upgrades of HashiCorp tooling.** Renovate, Dependabot, and any internal bot that bumps Terraform, providers, or Vault versions. This is the bulletin's own recommendation and the cheapest action available. Unpause after HashiCorp closes the investigation, not after the first quiet day.
+The lasting lesson concerns where the trust boundary really runs. Signing and release material proved reachable from a workflow on a feature branch, so the gate on the default branch was never the only control that mattered. The real boundary includes every workflow a branch can trigger, every secret that workflow can read and every artefact it can write, with the signing identity as the crown jewel. In many organisations that material still lives in CI variables and build artefacts instead of behind a dedicated secrets manager, and branch protection alone does not cover the release path.
 
-**2. Commit your lock files, and check they exist in every workspace.** `terraform providers lock` across your target platforms, committed to the repository. If a team is running `terraform init -upgrade` in CI without a committed lock file, that pipeline is accepting whatever the registry returns that morning.
-
-**3. Review CI and registry egress logs for the five indicators.** Egress logs from build runners and artifact repositories are the realistic place to see `154.192.25[.]245`, `32.197.127[.]15`, `84.75.40[.]249`, `euploading[.]com`, or `app.lhr[.]life`. Most teams will not have this retention; note the gap and fix it separately, because it will be needed for the next incident too.
-
-**4. Verify what you are actually running.** For provider versions deployed in the last two weeks, compare the artefact against the registry checksums and, where you have them, against your own attestations. If you have no mechanism for that, you have just measured your provenance maturity, which is useful even when the answer is uncomfortable.
-
-**5. Inventory your Vault and Terraform integration tokens.** Not because they were exposed in this incident, but because a supply chain scare is the moment to find the tokens with `root` policy and the CI jobs holding them. Rotate anything that has never been rotated, starting with the ones scoped wider than their job needs.
-
-**6. Add a review gate for bot-authored pull requests.** The attackers used legitimate automation identities, which is why the activity looked normal for hours. A rule that flags PRs from automation accounts touching workflow files and requiring human approval on them would have caught this pattern earlier, at HashiCorp, and would catch the next one at your company.
+This follows a familiar pattern. Attackers target the software factory and its update channels because one success scales to every downstream user at once. Release path and automation identity governance therefore belong in board level resilience and third party risk discussions, not only in DevOps tooling backlogs.
 
 ---
 
-## The uncomfortable lesson: "nothing merged" is not "nothing happened"
+## Why this is OpenBao's moment to shine
 
-The reassuring line in every write-up of this incident is that nothing was merged, no tags moved, and no releases were published. All of that appears true, and it matters. The pipeline holds.
+For the OpenBao community, this incident is more than a cautionary tale. It is an opening to show what a community governed alternative can do differently against its predecessor and rival.
 
-But the credentials in those artifacts did not care whether a pull request was merged. Once written into a downloadable artifact, a signing key serves whoever downloads it. The merge gate protected the default branch. It did not protect the release signing path, because that path was reachable from a workflow run in a feature branch.
+OpenBao shares its roots with Vault, but after more than two years of independent development it is no longer a copy kept alive for licensing reasons. It is growing fast, carried by a broad contributor base that is moving the product quickly in a promising direction.
 
-That is the architectural point worth taking away. Most teams model CI security as protection of `main`. The real trust boundary is broader: every workflow that any branch can trigger, every secret that workflow can read, and every artifact it can write. Branch protection is necessary and it is not the control that was tested here.
+The 2026 releases show the pace. [Version 2.6](https://openbao.org/blog/release-v2-6-0/) brought isolated tenancy with separate cryptographic material per team, plus a workflow engine for internal governance across plugins. [Version 2.7](https://www.infoq.com/news/2026/11/vault-fork-openbao-27/) added cheaper horizontal scaling on PostgreSQL, hardware backed keys for certificates and encryption, readiness for post quantum cryptography, and human approval steps for sensitive operations. Multitenancy and read scalability in particular are open to every OpenBao user, while comparable capabilities stay enterprise gated in Vault.
 
-HashiCorp has been in this position before. In 2021 the Codecov compromise exposed the GPG key that signed its checksum files, and the key was rotated with no evidence of misuse found. Different entry point, same asset class: the signing identity is the crown jewel, and it usually lives in a pipeline rather than a vault.
+The surrounding ecosystem is maturing too. Vendors such as ControlPlane now sell enterprise support for OpenBao with hardening, supply chain assurance and migration guidance, and their [field notes](https://control-plane.io/blog/vault-exit-guide) list Vault exit drivers practitioners will recognise: unpredictable enterprise pricing, community edition scaling limits and the need for supported HSM, scalability and compliance paths. I keep seeing more companies mention migrations from Vault and more vendors building services around OpenBao. As an open source supporter, I welcome that. More operators able to run, support and migrate to an open foundation means more choice and more scrutiny, which helps the whole ecosystem.
 
----
-
-## What to watch for next
-
-Two things are worth monitoring rather than guessing about.
-
-First, the HashiCorp bulletin itself. It is the only authoritative source on which credentials were rotated and whether the assessment on published releases changes. Treat researcher write ups as excellent reconstruction, and treat the vendor statement as the only place where "we rotated X on date Y" will appear.
-
-Second, whether any of the exposed material gets used. SafeDep's position is that only HashiCorp's internal logs can answer it. If a stale token was used to publish, the Terraform Registry would be the place it surfaces, and that is the scenario the release restriction exists to prevent.
-
-Until then the honest summary is this: no evidence of compromised releases, a serious compromise of the machinery that produces them, and a set of precautions that cost almost nothing to follow.
-
-Pin the versions. Pause the upgrades. Read the logs. The rest is HashiCorp's investigation to finish.
+I made the broader adoption case in a [separate post on this blog](/posts/secrets-manager-catalog-2026-non-negotiable/). The point here is narrower. Trust in a secrets platform is earned through verifiable release, credential and communication practices, never through a licence or a fork. This is OpenBao's chance to earn it in public, with a transparent build and signing path, verifiable provenance and fast incident communication.
 
 ---
 
-*Sources: [HCSEC-2026-64, HashiCorp security bulletin](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), 7 December 2026; [The Hacker News, "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack"](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html), 8 December 2026, citing Aikido Security, SafeDep, and StepSecurity analyses.*
+## Conclusion
+
+The bulletin, [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), stays the source of record while HashiCorp's investigation runs, and the detailed account belongs there. The durable lesson is that the build, signing and distribution path is shared critical infrastructure, and that the CI trust boundary reaches far beyond the main branch. It holds for vendors and open source projects alike. For OpenBao, this is an invitation to lead by example.
+
+---
+
+## References
+
+- [HCSEC-2026-64, HashiCorp security bulletin](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), 7 December 2026
+- [The Hacker News, "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack"](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html), 8 December 2026, citing Aikido Security, SafeDep, and StepSecurity analyses
+- [Announcing OpenBao v2.6](https://openbao.org/blog/release-v2-6-0/), August 2026
+- [Vault Fork OpenBao Adds External Keys and Quantum-Ready TLS, InfoQ](https://www.infoq.com/news/2026/11/vault-fork-openbao-27/), 6 November 2026
+- [HashiCorp Vault, The Exit Guide Conversation, ControlPlane](https://control-plane.io/blog/vault-exit-guide), 5 August 2026
