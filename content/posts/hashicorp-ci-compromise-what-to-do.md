@@ -37,6 +37,8 @@ editPost:
     appendFilePath: true
 ---
 
+> **Update, 9 December 2026:** In a further update to [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), HashiCorp reported unauthorized access within the HCP Terraform environment (the hosted service formerly known as Terraform Cloud) and suspended the service to contain the incident while the investigation continues. It has not confirmed whether the HCP Terraform access is linked to the CI credential theft, when access began, or whether customer data was accessed, and says it will notify customers if the investigation finds an impact on them or their data. Self-managed and on-premises deployments are not affected.
+
 On 5 December 2026 HashiCorp identified malicious activity in its continuous integration systems and began containment. Two days later it published security bulletin [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) and, as a precaution, restricted new software releases while it identifies and rotates potentially affected signing and build credentials. An update on 8 December closed several sub-investigations: HashiCorp found no evidence that the Signore1 signing key was compromised or exfiltrated, no unauthorised successful release signing between 4 and 8 December, no evidence that commits and merges on main and release branches compromised published releases, and no integrity issues in the Vault Enterprise and Community binaries it verified. Checks of other credentials, releases, providers and Vault credential engines continue, so the overall investigation remains open.
 
 This post is the short, high-level read for technology and business leaders. It points to the official bulletin as the authoritative, detailed account of what happened, including the indicators of compromise and the vendor's recommended precautions, rather than reproducing every technical finding. Independent researchers have also reconstructed the attack from public records, and I link that analysis at the end for readers who want the forensics. The strategic picture matters more than the individual indicators, and it matters well beyond HashiCorp.
@@ -104,8 +106,9 @@ The bulletin, [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-secu
 
 ## References
 
-- [HCSEC-2026-64, HashiCorp security bulletin](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), published 7 December 2026, updated 8 December 2026
+- [HCSEC-2026-64, HashiCorp security bulletin](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), published 7 December 2026, updated 9 December 2026
 - [The Hacker News, "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack"](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html), 8 December 2026, citing Aikido Security, SafeDep, and StepSecurity analyses
+- [BleepingComputer, "HashiCorp confirms Terraform cloud breach, suspends services"](https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/), 9 December 2026
 - [Aikido Security, technical analysis of stolen HashiCorp release keys](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk)
 - [SafeDep, HashiCorp CI bot secret theft analysis](https://safedep.io/blog/hashicorp-ci-bot-secret-theft)
 - [StepSecurity, HashiCorp CI bot compromise timeline](https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline)
