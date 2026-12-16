@@ -1,11 +1,11 @@
 ---
 title: "You Don't Always Need the Frontier Model: DeepSeek, Open Weights, and the $10 Coding Plans"
-date: 2026-12-16T15:00:00Z
+date: 2026-12-16T06:00:00Z
 tags: ["ai-security", "devsecops", "open-source", "ai-agents"]
 author: "Matteo Bisi"
 showToc: true
 TocOpen: false
-draft: true
+draft: false
 hidemeta: false
 comments: false
 description: "DeepSeek V4.1 Flash 1214 is not Claude Opus 5.5, and it does not need to be. For many personal and day-to-day coding tasks, today's open-weight models, especially through $10 plans such as OpenCode Go and Command Code GOAT, are already good enough, and the economics change how you work."
