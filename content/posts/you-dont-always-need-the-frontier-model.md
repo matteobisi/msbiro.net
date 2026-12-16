@@ -39,6 +39,8 @@ That changes the question. It is no longer "which model is SOTA?" It is "what do
 
 You do not always need the latest frontier model. Sometimes you do. Often, you need a good-enough model, a decent harness, tests that tell you the truth, and enough cheap attempts to explore the problem properly.
 
+> **Update, 16 December 2026:** Artificial Analysis has now published independent results for DeepSeek V4.1 Flash 1214 (Max). It scores 41 on the Artificial Analysis Intelligence Index, up from 32 for the previous 1017 build, so the jump is real. The independent Terminal-Bench 4.1 score is 53.0%, below DeepSeek's reported 61.1% in a different harness, and Terminal-Bench-Science is 30.5%, well below the reported 46.5%. Artificial Analysis also measures 208k output tokens and $0.86 per Intelligence Index task, with 15.1 minutes per task: cheap tokens, used very verbosely. That strengthens the point of this post rather than weakening it. Judge the model by cost per accepted change, not by cost per token.
+
 ---
 
 ## What DeepSeek shipped on 14 December
@@ -63,7 +65,7 @@ DeepSeek's model card puts 1214 surprisingly close to Claude Opus 5.5 on several
 
 Read that table honestly. On terminal work and computer use, Flash 1214 is in the same neighbourhood as Opus 5.5. On science-heavy terminal tasks and research-level maths, it is not close at all. And SWE-sweep is a useful reminder that "leading the table" can still mean failing most tasks: 13.1 is better than 10.1, but neither number describes a model you should merge without review.
 
-There are two more caveats. First, these are **DeepSeek-reported numbers**, and DeepSeek ran the coding-agent evaluations in Anthropic's Claude Code harness. That is a reasonable, widely used scaffold, but the harness is part of the result; your mileage in OpenCode, Command Code, or your own agent loop will differ. Second, as of 15 December there is no independent Artificial Analysis score for the 1214 checkpoint yet. The previous 1017 build was measured independently; 1214, so far, is a vendor claim with a very large jump attached: Terminal-Bench 4.1 from 39.2 to 61.1.
+There are two more caveats. First, these are **DeepSeek-reported numbers**, and DeepSeek ran the coding-agent evaluations in Anthropic's Claude Code harness. That is a reasonable, widely used scaffold, but the harness is part of the result; your mileage in OpenCode, Command Code, or your own agent loop will differ. Second, the independent Artificial Analysis results published on 16 December confirm a real jump, with an Intelligence Index score of 41 for 1214 against 32 for the previous 1017 build, but they also put Terminal-Bench 4.1 at 53.0% and Terminal-Bench-Science at 30.5%, below DeepSeek's reported figures. Harness and evaluation setup matter, and vendor numbers should be read as an upper bound until independent results land.
 
 So no, DeepSeek has not "beaten Opus". What it has done is more useful for most of us: it has made the gap small enough, on common coding-agent tasks, that price and volume start to matter more than the last few benchmark points.
 
@@ -135,7 +137,7 @@ The metric that matters is not cost per token, and it is not a benchmark score. 
 
 ## The moral
 
-DeepSeek V4.1 Flash 1214 did not end the frontier-model era. Opus 5.5 is still ahead where reasoning gets hard, Kimi K3.1 Pro shows that open weights can push capability further, and independent verification of this week's numbers is still pending.
+DeepSeek V4.1 Flash 1214 did not end the frontier-model era. Opus 5.5 is still ahead where reasoning gets hard, Kimi K3.1 Pro shows that open weights can push capability further, and the independent Artificial Analysis results show a real jump with lower absolute scores than the vendor table.
 
 But the centre of gravity has moved. For a large class of real coding work (personal projects, prototypes, documentation, tests, refactors, exploration), a $10 plan with $100 of a near-frontier open-weight model is not a compromise. It is the rational default.
 
@@ -143,13 +145,14 @@ Do not ask which model is SOTA. Ask what the task needs, what a mistake costs, a
 
 ---
 
-*Prices, allowances, and benchmark figures checked on 15 December 2026. Benchmark scores for DeepSeek V4.1 Flash 1214 are DeepSeek-reported; independent scores for this checkpoint were not yet published at the time of writing.*
+*Prices, allowances, and benchmark figures checked on 15 December 2026, with independent Artificial Analysis results added on 16 December 2026. Benchmark scores in the table are DeepSeek-reported; Artificial Analysis scores are cited in the update note.*
 
 ---
 
 ## References
 
 - [DeepSeek-V4.1-Flash-1214 model card on Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+- [Artificial Analysis: DeepSeek V4.1 Flash 1214](https://artificialanalysis.ai/models/deepseek-v4-1-flash)
 - [DeepSeek API change log: V4.1-Flash-1214 update, 14 December 2026](https://api-docs.deepseek.com/updates/)
 - [DeepSeek API models and pricing](https://api-docs.deepseek.com/quick_start/pricing/)
 - [Command Code GOAT plan documentation](https://commandcode.ai/docs/plans/goat)
