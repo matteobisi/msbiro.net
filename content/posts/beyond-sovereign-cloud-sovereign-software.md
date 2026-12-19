@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Sovereign Cloud: Do We Also Have Sovereign Software?"
 date: 2026-12-22T08:30:00Z
-tags: ["cloud-native", "open-source", "kubernetes", "sovereign-cloud", "europe"]
+tags: ["cloud-native", "open-source", "kubernetes", "compliance"]
 author: "Matteo Bisi"
 showToc: true
 TocOpen: false
