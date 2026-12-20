@@ -8,11 +8,30 @@ TocOpen: false
 draft: true
 hidemeta: false
 comments: false
-description: "Europe talks a lot about sovereign cloud. The harder question is who writes, governs and can maintain the software running on it. A tour of European cloud-native open source, from SIGHUP Distribution and Clastix to Prometheus, Flux and CloudNativePG."
+description: "Beyond the sovereign cloud, do we have sovereign software? A tour of European cloud-native open source, from SIGHUP and Clastix to Prometheus and Flux."
 canonicalURL: "https://www.msbiro.net/posts/beyond-sovereign-cloud-sovereign-software/"
+disableShare: true
+hideSummary: false
+searchHidden: false
+ShowReadingTime: true
+ShowBreadCrumbs: true
+ShowPostNavLinks: true
+ShowWordCount: true
+ShowRssButtonInSectionTermList: true
+UseHugoToc: true
+cover:
+    image: "https://www.msbiro.net/social-image.png"
+    alt: "European cloud-native open source software and sovereign cloud"
+    caption: "Beyond the sovereign cloud: sovereign software"
+    relative: false
+    hidden: true
+editPost:
+    URL: "https://github.com/matteobisi/msbiro.net/tree/main/content"
+    Text: "Suggest Changes"
+    appendFilePath: true
 ---
 
-Europe has learned to talk about the sovereign cloud. We ask where the data centre is, which jurisdiction applies, who operates the platform, and whether a foreign law can reach the data anyway. Those are the right questions. They are not the only questions.
+Europe has learned to talk about the sovereign cloud. We ask where the data centre is, which jurisdiction applies, who operates the platform, and whether a foreign law can reach the data anyway. Those are the right questions, and they sit next to the ownership question I raised for [NIS2 and DORA in platform teams](/posts/who-owns-nis2-dora-in-a-platform-team/): who owns the artefact, and who can change it? They are not the only questions.
 
 Here is the one I keep coming back to: **beyond the sovereign cloud, do we also have sovereign software?**
 
@@ -37,7 +56,7 @@ Open source gives you the first three almost by construction. The fourth is wher
 
 ## Kubernetes distributions and platforms
 
-- **[SIGHUP Distribution](https://github.com/sighupio/distribution)** (Italy, SIGHUP by ReeVo). A CNCF-certified Kubernetes distribution based purely on upstream Kubernetes, fully open source, organised as composable modules with sane defaults for the things production clusters need: networking, ingress, monitoring, logging, policy, backup. Its model is interesting for sovereignty: an "un-distribution" that relies only on open-source components and avoids vendor lock-in, so the platform you run is the platform you can read. Disclosure again: this is my employer's project. I include it because it is exactly the kind of European, open, production-grade platform this post is about.
+- **[SIGHUP Distribution](https://github.com/sighupio/distribution)** (Italy, SIGHUP by ReeVo). A CNCF-certified Kubernetes distribution based purely on upstream Kubernetes, fully open source, organised as composable modules with sane defaults for the things production clusters need: networking, ingress, monitoring, logging, policy, backup. Its model is interesting for sovereignty: an "un-distribution" that relies only on open-source components and avoids vendor lock-in, so the platform you run is the platform you can read. I have also run it locally, in [an Apple Container lab on macOS](/posts/apple-container-local-kubernetes-sighup-distribution/). Disclosure again: this is my employer's project. I include it because it is exactly the kind of European, open, production-grade platform this post is about.
 - **[Kubermatic KubeOne and KKP](https://www.kubermatic.com/)** (Germany, Hamburg). KubeOne is an open-source lifecycle tool that installs, upgrades and repairs highly available Kubernetes clusters on cloud, bare metal and edge infrastructure. Kubermatic Kubernetes Platform extends the idea to fleets of clusters from one control plane, with an open-source Community Edition. Kubermatic is a good example of a European company selling automation and support around open core software, aimed at regulated industries that cannot hand everything to one hyperscaler.
 - **[K3s and RKE2](https://k3s.io/)** (SUSE, Germany, with American roots). Honesty matters here: K3s and RKE2 were created by Rancher Labs in California. Since 2020 they belong to SUSE, the German enterprise open-source company. K3s is the lightweight, single-binary distribution that conquered the edge; RKE2 is its hardened sibling for production and compliance-heavy environments. European ownership of globally important open-source distributions is sovereignty of a real kind, even when the birthplace was elsewhere.
 
@@ -80,7 +99,7 @@ Europe did not just adopt cloud-native observability. In large part, Europe inve
 
 Yes, more than the debate usually admits. Europe has production-grade Kubernetes distributions, hosted control planes, multi-tenancy frameworks, container runtimes, immutable node operating systems, eBPF networking, ingress, runtime security, metrics, dashboards, GitOps and database operators, much of it open source, much of it born here, some of it world-leading.
 
-What Europe does not yet have, consistently, is the industrial policy to match: procurement that values open, maintainable software; funding for maintainers as critical infrastructure; and the confidence to buy from European open-source companies instead of treating them as a risk to be managed. Several projects above ended up American-owned not because the technology failed, but because the capital and the customers were elsewhere.
+What Europe does not yet have, consistently, is the industrial policy to match: procurement that values open, maintainable software; [funding for maintainers as critical infrastructure](/posts/athena-coalition-open-source-security/); and the confidence to buy from European open-source companies instead of treating them as a risk to be managed. Several projects above ended up American-owned not because the technology failed, but because the capital and the customers were elsewhere.
 
 The sovereign cloud debate asks where our data lives. The sovereign software question asks who can change the rules of the stack our data lives on. On the evidence of this tour, Europe already writes much of that stack. The task now is to keep it, fund it, and run it like we mean it.
 
