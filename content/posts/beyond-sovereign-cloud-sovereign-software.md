@@ -95,6 +95,14 @@ Europe did not just adopt cloud-native observability. In large part, Europe inve
 - **[Flux](https://fluxcd.io/)** (London, Weaveworks; CNCF graduated). The project that gave the industry the word GitOps: controllers in the cluster continuously reconcile its state towards what is declared in Git or OCI artifacts. Weaveworks, the London company that created Flux, shut down in 2024, and Flux kept going under CNCF governance with new maintainers. That survival is the sovereignty argument in miniature: when the company died, the software did not, because nobody needed permission to keep it alive.
 - **[CloudNativePG](https://cloudnative-pg.io/)** (Prato, Italy; CNCF incubating). An operator that manages the full lifecycle of highly available PostgreSQL clusters on Kubernetes: replication, backup, recovery, upgrades, declaratively. It started in 2019 as, in its maintainers' words, a crazy idea from a small team in Prato, and it has become a standard way to run Postgres in production, including in large European banks. Data sovereignty is not only about where the database sits. It is also about whether the operator running it is open, inspectable and maintainable by people you can hire.
 
+## How to measure it
+
+Sovereignty is easy to claim and harder to evidence, so it helps that measurement tools are appearing. The reference point is the European Commission's [Cloud Sovereignty Framework](https://eu-techcompass.eu/cloud-sovereignty-framework.html), published by DG DIGIT in October 2025 and used to buy cloud for the EU institutions: eight sovereignty objectives, from strategic control and jurisdiction to supply chain and technology, each graded on SEAL levels from 0, no sovereignty, to 4, full digital sovereignty. It was written for procurement, which is exactly why it is useful: it turns a slogan into criteria a buyer can score.
+
+For a practical, product-level view, [EU Sovereignty Score](https://eusovereigntyscore.eu/en) rates more than 10,200 software products and services across 113 categories, scoring each from 0 to 100 on jurisdiction, data residency, key management, lock-in and source code, with the evidence and sources behind every score and European alternatives for each vendor. Checking a vendor is free. It is independent, says scores cannot be bought, and follows ownership chains to ultimate control rather than stopping at the head office. Clastix Capsule, mentioned above, sits in its catalogue at 96 out of 100, which tells you both that the tool rewards open, self-hostable European software and that my hometown pride has some data behind it.
+
+For discovery rather than scoring, [freendex.eu](https://www.freendex.eu/) is a small, experimental Italian catalogue of more than 200 European free and open-source alternatives to widely used proprietary tools, filterable by category, country and the product they replace. Its selection criteria are close to the definition I used above: European origin or governance, a recognised free licence, an active project, and practical relevance. Treat it as a browsing aid, not an authority, and it is a good place to start a shortlist. At country level, the [European Digital Resilience Index](https://edrix.eu/en/about) measures how much of each country's digital life runs on European providers, which is a useful reminder that sovereignty is also an outcome, not only a purchasing rule.
+
 ## So, do we have sovereign software?
 
 Yes, more than the debate usually admits. Europe has production-grade Kubernetes distributions, hosted control planes, multi-tenancy frameworks, container runtimes, immutable node operating systems, eBPF networking, ingress, runtime security, metrics, dashboards, GitOps and database operators, much of it open source, much of it born here, some of it world-leading.
@@ -119,3 +127,7 @@ The sovereign cloud debate asks where our data lives. The sovereign software que
 - [Prometheus](https://prometheus.io/), [Grafana](https://grafana.com/) and [VictoriaMetrics](https://victoriametrics.com/)
 - [Flux](https://fluxcd.io/)
 - [CloudNativePG becomes a CNCF Incubating Project](https://www.cncf.io/blog/2026/11/10/cloudnativepg-becomes-a-cncf-incubating-project/)
+- [EU Cloud Sovereignty Framework and SEAL levels](https://eu-techcompass.eu/cloud-sovereignty-framework.html)
+- [EU Sovereignty Score](https://eusovereigntyscore.eu/en)
+- [freendex.eu](https://www.freendex.eu/)
+- [European Digital Resilience Index](https://edrix.eu/en/about)
