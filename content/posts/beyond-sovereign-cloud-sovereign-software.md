@@ -5,7 +5,7 @@ tags: ["cloud-native", "open-source", "kubernetes", "compliance"]
 author: "Matteo Bisi"
 showToc: true
 TocOpen: false
-draft: true
+draft: false
 hidemeta: false
 comments: false
 description: "Beyond the sovereign cloud, do we have sovereign software? A tour of open source still controlled in Europe, from SIGHUP and Clastix to Gardener and Traefik."
@@ -39,7 +39,7 @@ A European data centre running closed software, controlled by a vendor elsewhere
 
 This post is deliberately a bit campanilista, a bit hometown proud. But I want to apply a stricter test than European roots. The main tour below is limited to open-source software that is still controlled in Europe today: a European company or foundation actively stewards it, maintains it and can be hired, funded or held accountable here. Projects that were born in Europe and later moved under American corporate stewardship, or into neutral global governance, get a quick list at the end. Many of them are excellent. They are just a different category.
 
-One disclosure before we start: I work for **ReeVo**, and SIGHUP is part of ReeVo. So yes, I have a dog in this fight, and I will say so plainly rather than pretend otherwise. Judge the argument on its merits.
+One disclosure before we start: I work for [**ReeVo**](https://www.reevo.it/en/), and SIGHUP is part of ReeVo. So yes, I have a dog in this fight, and I will say so plainly rather than pretend otherwise. Judge the argument on its merits.
 
 A second note, on experience: I have not run all of these projects in production, and I have direct hands-on experience with only part of what I mention here. The rest is the result of research. I checked ownership, governance and project activity in December 2026, and every project named below was alive and releasing at that point, but inclusion is not a product test or an endorsement. Before adopting any of them, do your own evaluation, in your own environment, with your own constraints.
 
@@ -152,7 +152,7 @@ What Europe does not yet have, consistently, is the industrial policy to match: 
 
 The sovereign cloud debate asks where our data lives. The sovereign software question asks who can change the rules of the stack our data lives on. On the evidence of this tour, Europe still writes and controls more of that stack than we usually admit. The task now is to keep it, fund it, and run it like we mean it.
 
-*Disclosure: I work for ReeVo. SIGHUP, the company behind SIGHUP Distribution, is part of ReeVo. Project descriptions, ownership and governance checked in December 2026; all three change over time, which is part of the point.*
+*Disclosure: I work for [ReeVo](https://www.reevo.it/en/). SIGHUP was the company behind SIGHUP Distribution (formerly known as Fury), and is now part of ReeVo. Project descriptions, ownership and governance checked in December 2026; all three change over time, which is part of the point.*
 
 ---
 
