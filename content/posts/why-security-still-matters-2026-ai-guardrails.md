@@ -87,6 +87,10 @@ I live with two laptops on my desk. One is for work. The other is for running or
 
 Is it less convenient than "I do everything with one computer and one account"? Absolutely. That is the point. Convenience is what collapses every boundary into a single point of failure. One machine for work, personal projects, job interviews, random repositories, AI experiments and production credentials means one bad download owns your whole life, and possibly your employer's infrastructure too.
 
+And no, this does not mean the answer is to carry two laptops like it is 2009. The modern version of the same idea is a sandbox. I have written several times about [Docker Sandboxes, `sbx`](https://www.msbiro.net/posts/docker-sandboxes-ai-agents/): each agent or untrusted workload runs in its own microVM, with its own kernel, a network proxy enforcing an explicit allow-list, and credentials injected by the host so the sandbox never sees the real keys. Clone the interview assignment in there. Let the AI agent run in YOLO mode in there. If something goes loud, you delete the sandbox and move on. I even [built a custom `sbx` kit for Command Code](https://www.msbiro.net/posts/docker-sbx-command-code-kit/) so the boundary, the network rules and the credentials travel with the workload instead of living in my shell history.
+
+Two laptops, a microVM, a disposable cloud sandbox: different decades, same principle. The second laptop is just the physical version of a sandbox, and the sandbox is the version that scales to a whole team.
+
 Working in a structured, secure way is less comfortable. Separate devices, or at least separate environments. Separate accounts. Separate credentials. Unknown code in a disposable sandbox, never on the machine that holds your tokens. It feels like friction, until the day it is the only thing between a fake recruiter and your production environment.
 
 The goal we should all set ourselves is to work correctly, adopting every reasonable countermeasure to work safely, even when the safe way is the slightly annoying way.
@@ -95,7 +99,7 @@ The goal we should all set ourselves is to work correctly, adopting every reason
 
 If I had to turn this year into a short list for teams and their managers, it would be this:
 
-- **Separate the machines, or at least the worlds.** Personal experiments, interview challenges and untrusted repositories do not belong on the device that can reach production. A second laptop, a virtual machine or a disposable cloud sandbox all beat hope.
+- **Separate the machines, or at least the worlds.** Personal experiments, interview challenges and untrusted repositories do not belong on the device that can reach production. A second laptop, a virtual machine, a disposable cloud sandbox or a microVM sandbox like Docker `sbx` all beat hope.
 - **Block the bridges.** No inbound remote access from personal devices to corporate devices. The 1Password chain needed that SSH path. Remove the path and the chain breaks.
 - **Make tokens boring.** Short-lived, narrowly scoped, hardware-bound where possible. A stolen token should expire before it becomes a skeleton key, and it should never be able to read every secret in the organisation.
 - **No single identity ships to production.** Branch and tag protection, required reviews, and release automation that only approved identities can trigger. If one compromised account can tag and deploy, you do not have a pipeline, you have a loaded gun.
