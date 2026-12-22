@@ -41,6 +41,8 @@ This post is deliberately a bit campanilista, a bit hometown proud. But I want t
 
 One disclosure before we start: I work for **ReeVo**, and SIGHUP is part of ReeVo. So yes, I have a dog in this fight, and I will say so plainly rather than pretend otherwise. Judge the argument on its merits.
 
+A second note, on experience: I have not run all of these projects in production, and I have direct hands-on experience with only part of what I mention here. The rest is the result of research. I checked ownership, governance and project activity in December 2026, and every project named below was alive and releasing at that point, but inclusion is not a product test or an endorsement. Before adopting any of them, do your own evaluation, in your own environment, with your own constraints.
+
 ## First, a definition that is not a flag
 
 European roots are not the same as European control today. Some projects were born in Europe and are now owned by American companies. Some live in the CNCF, which is vendor-neutral but not European. Some were born elsewhere and are now stewarded by European companies. If sovereignty means anything useful, it cannot be a flag on a slide, and it cannot be a birthplace either.
@@ -64,7 +66,7 @@ Open source gives you the first three almost by construction. The fourth is wher
 
 This is where Italy quietly punches above its weight.
 
-- **[Kamaji](https://kamaji.clastix.io/)** (Italy, Clastix, Naples). A hosted control plane manager: instead of dedicating machines to every cluster's control plane, Kamaji runs control planes as pods inside a management cluster. That removes the "control plane tax" that makes offering many small, isolated clusters expensive, which is exactly what cloud providers, MSPs and platform teams need. Apache 2.0, open source.
+- **[Kamaji](https://kamaji.clastix.io/)** (Italy, Clastix, Naples). A hosted control plane manager: instead of dedicating machines to every cluster's control plane, Kamaji runs control planes as pods inside a management cluster. That removes the "control plane tax" that makes offering many small, isolated clusters expensive, which is exactly what cloud providers, MSPs and platform teams need. Apache 2.0, open source, with one caveat worth knowing: the open-source project publishes monthly edge releases, while stable release artefacts are available on a Clastix subscription. The code is open; the stable packaging is part of their business model.
 - **[Capsule](https://capsule.clastix.io/)** (Italy, Clastix, now a CNCF project). Native multi-tenancy for Kubernetes at namespace level: Capsule groups namespaces into tenants, with quotas, policies and guardrails set by administrators, while teams self-serve inside their boundaries. If Kamaji is about many clusters, Capsule is about many teams in one cluster without losing isolation. Clastix donated Capsule to the CNCF, so its governance is neutral and global, while the European company that created it remains an active part of its life. I keep it in the main tour for that reason, and I name the nuance rather than hide it.
 
 ## Node operating systems
