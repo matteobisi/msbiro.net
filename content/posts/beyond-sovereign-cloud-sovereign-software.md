@@ -8,7 +8,7 @@ TocOpen: false
 draft: true
 hidemeta: false
 comments: false
-description: "Beyond the sovereign cloud, do we have sovereign software? A tour of European cloud-native open source, from SIGHUP and Clastix to Prometheus and Flux."
+description: "Beyond the sovereign cloud, do we have sovereign software? A tour of open source still controlled in Europe, from SIGHUP and Clastix to Gardener and Traefik."
 canonicalURL: "https://www.msbiro.net/posts/beyond-sovereign-cloud-sovereign-software/"
 disableShare: true
 hideSummary: false
@@ -37,13 +37,13 @@ Here is the one I keep coming back to: **beyond the sovereign cloud, do we also 
 
 A European data centre running closed software, controlled by a vendor elsewhere, with licences, roadmaps and end-of-life decisions made elsewhere, is only partly sovereign. The building is ours. The stack is rented. On the other hand, open-source software that European teams can inspect, run, support, fork and, if necessary, maintain without permission is a different kind of asset. It does not solve every sovereignty problem, but it changes who holds the keys.
 
-This post is deliberately a bit campanilista, a bit hometown proud. I want to highlight cloud-native open-source software with real European roots: large and established projects, and smaller emerging ones. Two or three per category, with a short description of each. Not a complete catalogue, and not a purity test.
+This post is deliberately a bit campanilista, a bit hometown proud. But I want to apply a stricter test than European roots. The main tour below is limited to open-source software that is still controlled in Europe today: a European company or foundation actively stewards it, maintains it and can be hired, funded or held accountable here. Projects that were born in Europe and later moved under American corporate stewardship, or into neutral global governance, get a quick list at the end. Many of them are excellent. They are just a different category.
 
 One disclosure before we start: I work for **ReeVo**, and SIGHUP is part of ReeVo. So yes, I have a dog in this fight, and I will say so plainly rather than pretend otherwise. Judge the argument on its merits.
 
 ## First, a definition that is not a flag
 
-European roots are not the same as European control today. Some projects below were born in Europe and are now owned by American companies. Some were born elsewhere and are now stewarded by European companies. Some live in the CNCF, which is vendor-neutral but not European. If sovereignty means anything useful, it cannot be a flag on a slide.
+European roots are not the same as European control today. Some projects were born in Europe and are now owned by American companies. Some live in the CNCF, which is vendor-neutral but not European. Some were born elsewhere and are now stewarded by European companies. If sovereignty means anything useful, it cannot be a flag on a slide, and it cannot be a birthplace either.
 
 For me, sovereign software has four properties:
 
@@ -52,48 +52,72 @@ For me, sovereign software has four properties:
 3. **You can leave.** Open standards and portable formats mean changing supplier does not mean changing tools.
 4. **Someone near you can maintain it.** Skills, maintainers, support companies and a community exist in your jurisdiction and timezone, so you are not dependent on one vendor's goodwill.
 
-Open source gives you the first three almost by construction. The fourth is where Europe needs to invest: maintainers, companies and procurement that pays for the software it depends on. With that caveat, here is the tour.
+Open source gives you the first three almost by construction. The fourth is where Europe needs to invest: maintainers, companies and procurement that pays for the software it depends on. It is also the test I use below. With that caveat, here is the tour.
 
 ## Kubernetes distributions and platforms
 
 - **[SIGHUP Distribution](https://github.com/sighupio/distribution)** (Italy, SIGHUP by ReeVo). A CNCF-certified Kubernetes distribution based purely on upstream Kubernetes, fully open source, organised as composable modules with sane defaults for the things production clusters need: networking, ingress, monitoring, logging, policy, backup. Its model is interesting for sovereignty: an "un-distribution" that relies only on open-source components and avoids vendor lock-in, so the platform you run is the platform you can read. I have also run it locally, in [an Apple Container lab on macOS](/posts/apple-container-local-kubernetes-sighup-distribution/). Disclosure again: this is my employer's project. I include it because it is exactly the kind of European, open, production-grade platform this post is about.
-- **[Kubermatic KubeOne and KKP](https://www.kubermatic.com/)** (Germany, Hamburg). KubeOne is an open-source lifecycle tool that installs, upgrades and repairs highly available Kubernetes clusters on cloud, bare metal and edge infrastructure. Kubermatic Kubernetes Platform extends the idea to fleets of clusters from one control plane, with an open-source Community Edition. Kubermatic is a good example of a European company selling automation and support around open core software, aimed at regulated industries that cannot hand everything to one hyperscaler.
-- **[K3s and RKE2](https://k3s.io/)** (SUSE, Germany, with American roots). Honesty matters here: K3s and RKE2 were created by Rancher Labs in California. Since 2020 they belong to SUSE, the German enterprise open-source company. K3s is the lightweight, single-binary distribution that conquered the edge; RKE2 is its hardened sibling for production and compliance-heavy environments. European ownership of globally important open-source distributions is sovereignty of a real kind, even when the birthplace was elsewhere.
+- **[Kubermatic KubeOne and KKP](https://www.kubermatic.com/)** (Germany, Hamburg). KubeOne is an open-source lifecycle tool that installs, upgrades and repairs highly available Kubernetes clusters on cloud, bare metal and edge infrastructure. Kubermatic Kubernetes Platform extends the idea to fleets of clusters from one control plane, with an open-source Community Edition and commercial editions around it. That open-core boundary is worth checking before you buy, as with any vendor. The important point here is that Kubermatic is a European company selling automation and support around open software, aimed at regulated industries that cannot hand everything to one hyperscaler.
+- **[Gardener](https://gardener.cloud/)** (Germany, SAP and the NeoNephos Foundation). Gardener delivers fully managed Kubernetes clusters as a service on infrastructure you operate, across cloud providers, OpenStack and bare metal. It was born inside SAP to run Kubernetes at very large scale, and it is now neutrally governed under the NeoNephos Foundation, hosted by Linux Foundation Europe. That combination is rare and valuable: production-hardened software, Apache 2.0, and a European foundation as its home.
 
 ## Control planes and multi-tenancy
 
 This is where Italy quietly punches above its weight.
 
 - **[Kamaji](https://kamaji.clastix.io/)** (Italy, Clastix, Naples). A hosted control plane manager: instead of dedicating machines to every cluster's control plane, Kamaji runs control planes as pods inside a management cluster. That removes the "control plane tax" that makes offering many small, isolated clusters expensive, which is exactly what cloud providers, MSPs and platform teams need. Apache 2.0, open source.
-- **[Capsule](https://capsule.clastix.io/)** (Italy, Clastix, now a CNCF project). Native multi-tenancy for Kubernetes at namespace level: Capsule groups namespaces into tenants, with quotas, policies and guardrails set by administrators, while teams self-serve inside their boundaries. If Kamaji is about many clusters, Capsule is about many teams in one cluster without losing isolation. Clastix donated Capsule to the CNCF, which is the healthy pattern: European company, global neutral governance.
-- **[vCluster](https://www.vcluster.com/)** (German founders, Loft Labs). Virtual Kubernetes clusters running inside namespaces of a host cluster, certified conformant, so each team or workload gets something that behaves like its own cluster at a fraction of the cost. The founders met at the University of Mannheim; the company later moved to San Francisco, which again shows why "European" needs nuance. The software is open source and the idea, virtualising the cluster abstraction itself, came from European engineers.
+- **[Capsule](https://capsule.clastix.io/)** (Italy, Clastix, now a CNCF project). Native multi-tenancy for Kubernetes at namespace level: Capsule groups namespaces into tenants, with quotas, policies and guardrails set by administrators, while teams self-serve inside their boundaries. If Kamaji is about many clusters, Capsule is about many teams in one cluster without losing isolation. Clastix donated Capsule to the CNCF, so its governance is neutral and global, while the European company that created it remains an active part of its life. I keep it in the main tour for that reason, and I name the nuance rather than hide it.
 
-## Runtimes and node operating systems
+## Node operating systems
 
 Sovereignty goes all the way down to the node.
 
-- **[crun](https://github.com/containers/crun)** (Italy, Giuseppe Scrivano at Red Hat). A fast, low-memory OCI container runtime written in C, used by default with Podman and CRI-O in much of the Red Hat ecosystem. It is the unglamorous layer that actually starts your containers, and it was born as one Italian engineer's holiday project to prove a C runtime could beat the Go reference implementation on footprint and startup time. It did.
-- **[Kairos](https://kairos.io/)** (openSUSE and SUSE ecosystem). A meta-distribution that turns a Linux distribution of your choice into an immutable, OCI-based operating system image for Kubernetes nodes, with atomic upgrades and optional TPM-backed encryption. For edge and bare-metal sovereignty, immutable nodes you can rebuild from source are a strong primitive.
-- **[Flatcar Container Linux](https://www.flatcar.org/)** (Germany, Kinvolk, Berlin; now a CNCF project under Microsoft stewardship). The community successor to CoreOS Container Linux: immutable, auto-updating, minimal. Kinvolk kept it alive when the original was sunsetted, which is precisely the maintenance capacity Europe needs more of. That it now sits in the CNCF with Microsoft involved is a reminder that stewardship changes; the open licence is what lets the community survive those changes.
+- **[Garden Linux](https://www.gardenlinux.org/)** (Germany, SAP). A minimal, immutable, Debian-based operating system built for Kubernetes nodes and container base images. It was created inside SAP because running Kubernetes at scale on a general-purpose distribution carried too much overhead and too much attack surface. Images are small, auditable and built to be replaced rather than repaired by hand. It is also the node operating system paired with Gardener, which makes the pair a coherent European platform story.
+- **[openSUSE MicroOS](https://microos.opensuse.org/)** (Germany, openSUSE project, sponsored by SUSE). An immutable, transactional operating system for container hosts and edge systems: a read-only root filesystem, atomic updates and rollback by rebooting into a previous snapshot. It is less fashionable than some newer node images, and that is part of the point. Europe has maintained this kind of boring, critical infrastructure for a long time.
 
-## Networking, edge and runtime security
+## Networking, edge and security
 
-- **[Cilium](https://cilium.io/)** (European kernel roots, now Cisco). Cilium brought eBPF to Kubernetes networking: identity-aware network policy, kube-proxy replacement, load balancing, encryption and observability, all in the kernel. Its creators include Linux kernel developers such as Thomas Graf and Daniel Borkmann, and it became the first networking project to graduate in the CNCF. Isovalent, the company behind it, was acquired by Cisco in 2024. The project remains open source under CNCF governance, and hyperscalers run it as their dataplane. European invention, global adoption, American owner: sovereignty here rests on the licence and governance, not the cap table.
 - **[Traefik](https://traefik.io/)** (France, Traefik Labs, Lyon). The cloud-native reverse proxy and ingress controller that discovers services automatically from Kubernetes, Docker and other orchestrators, with no manual configuration files to keep in sync. MIT-licensed, billions of downloads, and increasingly the default ingress choice as the old ingress-nginx era ends. A French company built one of the most deployed edge components in the ecosystem.
-- **[Falco](https://falco.org/)** (Italian founder, Sysdig; CNCF graduated). Runtime threat detection for containers and Kubernetes, watching system calls and kernel events for behaviour that should not happen: a shell in a production container, a sensitive file read, an unexpected network connection. Falco was created by Loris Degioanni, the Italian co-creator of Wireshark, who founded Sysdig. If you run European infrastructure, the tool watching it at kernel level has Italian DNA. I will also give an honourable mention to **cert-manager**, born at Jetstack in London and now CNCF graduated, which automates TLS certificate issuance and renewal in Kubernetes and quietly secures half the clusters on Earth.
+- **[CrowdSec](https://www.crowdsec.net/)** (France, CrowdSec SAS, Paris area). An open-source security engine that reads logs, detects attack behaviour and blocks malicious addresses, sharing signals with a community blocklist so an address hammering a server in Poland can be blocked in Portugal before it arrives. The engine is MIT-licensed and self-hostable. As with any product that also offers central services, sovereignty depends on how you deploy it: run the engine yourself, and be deliberate about which signals you share and with whom.
 
 ## Observability
 
-Europe did not just adopt cloud-native observability. In large part, Europe invented it.
+Here the stricter test hurts, and it is better to say so. The cloud-native observability stack most of us run every day has deep European roots, but its best-known projects no longer sit under European control, so they appear in the quick list below. What remains in the main tour is older, less fashionable and still very European.
 
-- **[Prometheus](https://prometheus.io/)** (Berlin, SoundCloud; CNCF graduated). Created in 2012 by engineers at SoundCloud in Berlin who needed monitoring for hundreds of microservices, Prometheus became the second CNCF project after Kubernetes and the de facto standard for metrics, alerting and PromQL. When a hyperscaler sells you "managed Prometheus", it is selling you a European-born open-source standard back as a service.
-- **[Grafana](https://grafana.com/)** (Sweden, Torkel Ödegaard). Released in 2014 by a Swedish developer who forked Kibana over Christmas to visualise time-series data properly, Grafana became the dashboard layer of the cloud-native world, with Loki, Tempo and Mimir behind it. Grafana Labs is now a large, US-headquartered company, and the licence moved to AGPLv3 in 2021. The origin story is still a reminder of how much of this stack started as European open source.
-- **[VictoriaMetrics](https://victoriametrics.com/)** (Kyiv, Ukraine). A fast, resource-efficient time-series database and monitoring stack, Prometheus-compatible, bootstrapped and profitable without venture capital. Founded in Kyiv in 2018, now globally distributed. In a post about European software sovereignty, a Ukrainian team building world-class open-source infrastructure, under conditions none of us would choose, deserves its place.
+- **[Icinga](https://icinga.com/)** (Germany, Icinga GmbH, Nuremberg). Open-source infrastructure monitoring with a distributed architecture of masters, satellites and agents, configuration expressed as code, and a German company funding development and product management. It will not replace a modern metrics and tracing stack on its own. It does show that Europe still maintains serious monitoring software outside the hyperscaler and venture-capital model.
+- **[Zabbix](https://www.zabbix.com/)** (Latvia, Zabbix SIA, Riga). Enterprise monitoring for networks, servers, cloud, containers and applications, free and open source to self-host, with paid support around it. The company is headquartered in Riga and its founder remains its owner. In a market that charges per host, per metric and per everything, a bootstrapped European company giving the software away and selling support is a sovereignty model worth noticing.
 
 ## Delivery and data
 
-- **[Flux](https://fluxcd.io/)** (London, Weaveworks; CNCF graduated). The project that gave the industry the word GitOps: controllers in the cluster continuously reconcile its state towards what is declared in Git or OCI artifacts. Weaveworks, the London company that created Flux, shut down in 2024, and Flux kept going under CNCF governance with new maintainers. That survival is the sovereignty argument in miniature: when the company died, the software did not, because nobody needed permission to keep it alive.
-- **[CloudNativePG](https://cloudnative-pg.io/)** (Prato, Italy; CNCF incubating). An operator that manages the full lifecycle of highly available PostgreSQL clusters on Kubernetes: replication, backup, recovery, upgrades, declaratively. It started in 2019 as, in its maintainers' words, a crazy idea from a small team in Prato, and it has become a standard way to run Postgres in production, including in large European banks. Data sovereignty is not only about where the database sits. It is also about whether the operator running it is open, inspectable and maintainable by people you can hire.
+- **[Forgejo](https://forgejo.org/)** (Germany, Codeberg e.V., Berlin). A self-hosted software forge: Git repositories, pull requests, issues, packages and CI, in one lightweight program you run yourself. Forgejo exists because contributors wanted community governance after the Gitea domains and trademark moved to a for-profit company. Its domains are held by Codeberg e.V., a non-profit association registered in Berlin. If your source code is the crown jewels, being able to run the forge yourself, under a European non-profit umbrella, is not a detail.
+- **[Zalando Postgres Operator](https://opensource.zalando.com/postgres-operator/)** (Germany, Zalando, Berlin). An operator that runs highly available PostgreSQL clusters on Kubernetes, powered by Patroni and configured through manifests, so database provisioning fits automated delivery pipelines. It was developed at Zalando and has been used in production there for years. Data sovereignty is not only about where the database sits. It is also about whether the operator running it is open, inspectable and maintainable by people you can hire.
+
+## The quick list: European roots, control elsewhere
+
+These projects matter, and several of them run half the clusters on Earth. They simply do not pass the stricter test above, so they do not belong in the main tour.
+
+**Born in Europe, now under American corporate stewardship:**
+
+- **Cilium**: European eBPF and Linux kernel roots, Isovalent acquired by Cisco in 2024, project under CNCF governance.
+- **Falco**: created by Italian Sysdig founder Loris Degioanni, CNCF graduated, with Sysdig as the company behind it.
+- **Flatcar Container Linux**: kept alive by Kinvolk in Berlin, now a CNCF project with Microsoft stewardship.
+- **Grafana**: released by Swedish developer Torkel Ödegaard, Grafana Labs now US-headquartered.
+- **VictoriaMetrics**: founded in Kyiv, bootstrapped and profitable, now headquartered in the US.
+- **vCluster**: German founders from the University of Mannheim, Loft Labs later moved to San Francisco.
+- **crun**: written by Italian engineer Giuseppe Scrivano, in the Red Hat ecosystem.
+- **cert-manager**: born at Jetstack in London, now CNCF graduated.
+
+**Born in Europe, now under neutral global governance:**
+
+- **Prometheus**: created at SoundCloud in Berlin in 2012, CNCF graduated, the de facto metrics standard.
+- **Flux**: created at Weaveworks in London, coined GitOps, CNCF graduated, and kept alive after Weaveworks shut down in 2024. That survival is the open-source argument in miniature.
+- **CloudNativePG**: started by a small team in Prato, Italy, now CNCF incubating, with EDB as its primary maintainer.
+- **Kairos**: an immutable edge operating system, CNCF Sandbox, created and contributed by Spectro Cloud.
+
+**The reverse case:**
+
+- **K3s and RKE2**: created by Rancher Labs in California, owned since 2020 by SUSE, the European enterprise open-source company. European control of American-born software is sovereignty of a real kind. It is just not the story this post is telling, and SUSE's own ownership, with majority owner EQT reported to be exploring a sale, is a reminder to check the cap table as well as the licence.
+
+None of this makes these projects bad choices. Open licences and neutral governance are real protections, and in some categories they are the best option available. But if the question is where Europe still controls the software it depends on, the answer has to distinguish between inventing something and keeping it.
 
 ## How to measure it
 
@@ -105,13 +129,13 @@ For discovery rather than scoring, [freendex.eu](https://www.freendex.eu/) is a 
 
 ## So, do we have sovereign software?
 
-Yes, more than the debate usually admits. Europe has production-grade Kubernetes distributions, hosted control planes, multi-tenancy frameworks, container runtimes, immutable node operating systems, eBPF networking, ingress, runtime security, metrics, dashboards, GitOps and database operators, much of it open source, much of it born here, some of it world-leading.
+Yes, more than the debate usually admits. Europe has production-grade Kubernetes distributions and platforms, hosted control planes, multi-tenancy frameworks, immutable node operating systems, ingress, security engines, monitoring, Git forges and database operators that are open source and still controlled here, by companies and foundations you can name.
 
-What Europe does not yet have, consistently, is the industrial policy to match: procurement that values open, maintainable software; [funding for maintainers as critical infrastructure](/posts/athena-coalition-open-source-security/); and the confidence to buy from European open-source companies instead of treating them as a risk to be managed. Several projects above ended up American-owned not because the technology failed, but because the capital and the customers were elsewhere.
+What Europe does not yet have, consistently, is the industrial policy to match: procurement that values open, maintainable software; [funding for maintainers as critical infrastructure](/posts/athena-coalition-open-source-security/); and the confidence to buy from European open-source companies instead of treating them as a risk to be managed. The quick list above is the evidence. Several projects ended up American-owned not because the technology failed, but because the capital and the customers were elsewhere.
 
-The sovereign cloud debate asks where our data lives. The sovereign software question asks who can change the rules of the stack our data lives on. On the evidence of this tour, Europe already writes much of that stack. The task now is to keep it, fund it, and run it like we mean it.
+The sovereign cloud debate asks where our data lives. The sovereign software question asks who can change the rules of the stack our data lives on. On the evidence of this tour, Europe still writes and controls more of that stack than we usually admit. The task now is to keep it, fund it, and run it like we mean it.
 
-*Disclosure: I work for ReeVo. SIGHUP, the company behind SIGHUP Distribution, is part of ReeVo. Project descriptions and company details checked in December 2026; ownership and governance in open source change over time, which is part of the point.*
+*Disclosure: I work for ReeVo. SIGHUP, the company behind SIGHUP Distribution, is part of ReeVo. Project descriptions, ownership and governance checked in December 2026; all three change over time, which is part of the point.*
 
 ---
 
@@ -121,12 +145,11 @@ The sovereign cloud debate asks where our data lives. The sovereign software que
 - [ReeVo open-source projects](https://www.reevo.it/en/open-source)
 - [Clastix: Kamaji, Capsule and kMetal](https://clastix.io/about/)
 - [Kubermatic](https://www.kubermatic.com/)
-- [K3s](https://k3s.io/) and [RKE2](https://docs.rke2.io/)
-- [Cilium](https://cilium.io/) and [Traefik](https://traefik.io/)
-- [Falco](https://falco.org/)
-- [Prometheus](https://prometheus.io/), [Grafana](https://grafana.com/) and [VictoriaMetrics](https://victoriametrics.com/)
-- [Flux](https://fluxcd.io/)
-- [CloudNativePG becomes a CNCF Incubating Project](https://www.cncf.io/blog/2026/11/10/cloudnativepg-becomes-a-cncf-incubating-project/)
+- [Gardener](https://gardener.cloud/) and [Garden Linux](https://www.gardenlinux.org/)
+- [openSUSE MicroOS](https://microos.opensuse.org/)
+- [Traefik](https://traefik.io/) and [CrowdSec](https://www.crowdsec.net/)
+- [Icinga](https://icinga.com/) and [Zabbix](https://www.zabbix.com/)
+- [Forgejo](https://forgejo.org/) and [Zalando Postgres Operator](https://opensource.zalando.com/postgres-operator/)
 - [EU Cloud Sovereignty Framework and SEAL levels](https://eu-techcompass.eu/cloud-sovereignty-framework.html)
 - [EU Sovereignty Score](https://eusovereigntyscore.eu/en)
 - [freendex.eu](https://www.freendex.eu/)
