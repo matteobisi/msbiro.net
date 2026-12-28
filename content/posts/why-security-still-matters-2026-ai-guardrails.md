@@ -30,11 +30,11 @@ editPost:
     Text: "Suggest Changes"
 ---
 
-This is probably my last post of 2026, so let me close the year with the question behind several others I wrote this year.
+This is probably my last post of 2026, so let me close the year by looking at the next one. In 2027, will I still be asked whether security is relevant?
 
-I spent part of 2026 explaining [why you still need a centralized secrets manager](https://www.msbiro.net/posts/secrets-manager-catalog-2026-non-negotiable/) and [why you still need a hardened container image catalog](https://www.msbiro.net/posts/hardened-images-catalog-2026-non-negotiable/). Different topics, same pattern: the technology exists, the regulations ask for it, and still somebody in the room says, "Do we really need all this?"
+I suspect yes. I spent part of 2026 explaining [why you still need a centralized secrets manager](https://www.msbiro.net/posts/secrets-manager-catalog-2026-non-negotiable/) and [why you still need a hardened container image catalog](https://www.msbiro.net/posts/hardened-images-catalog-2026-non-negotiable/). Different topics, same pattern: the technology exists, the regulations ask for it, and still somebody in the room says, "Do we really need all this?"
 
-So here is the year-end version of that question: why is security still fundamental in 2026, in the year AI supposedly changed everything?
+So consider this the bridge between the two years. The question will probably come back in 2027, perhaps dressed in newer AI clothes. The answer, however, is not getting weaker. Security will be more relevant and more necessary, not less, precisely because AI supposedly changed everything.
 
 My answer is uncomfortable and simple. AI is the cause of many of our new problems and the solution to many of the old ones, at the same time. We have to live with it and make it work for us. But above all, we must not forget the security rules and the guardrails, especially for our most advanced employees. The incidents of the last few weeks show why.
 
