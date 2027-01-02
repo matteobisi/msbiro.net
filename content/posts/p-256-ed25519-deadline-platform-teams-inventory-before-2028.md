@@ -100,7 +100,7 @@ Notice what is not in that list: a big bang. Teams that practise rotation and al
 
 I keep coming back to the same pattern on this blog. The technology exists, the guidance asks for it, and someone in the room asks whether we really need all this. With P-256 and Ed25519, the answer changed on 30 December. Not because the algorithms were declared broken, they were not. Because the people who set the transition dates looked at new mathematical findings and moved the dates closer, and a deadline turns a research topic into a planning problem.
 
-Fun fact to close, and a small confession: I am ending this article here because I have to go and update my own local SSH key, the one I use from my Omarchy machine to log in to GitHub. It is, of course, Ed25519. The smallest item in my inventory turned out to be sitting in my own home directory.
+Fun fact to close, and a small confession: I tried to do the smallest item in my own inventory first. The SSH key I use from my Omarchy machine to log in to GitHub is, of course, Ed25519. Then came the reality check. The post-quantum key I would like, `ssh-mldsa44-ed25519`, a hybrid of ML-DSA-44 and Ed25519, exists in OpenSSH 10.6, but GitHub does not accept it yet for authentication or Git signing. GitHub's post-quantum SSH today is `mlkem768x25519-sha256` key exchange, which protects the session, not the signature that proves it is me. GitHub's Git Systems team says support is tracked, wanted and a priority, with technical limitations and no date. So my tiny personal migration lands exactly on this article's point: the inventory found the item, vendor readiness decides the timing. If I rotate now, the interim step is a classical ECDSA P-384 key, which is what GitHub's own SSH guide currently generates. The hybrid post-quantum key goes in when GitHub ships it. Smallest item in the inventory, same queue as everyone else.
 
 ## Sources
 
@@ -109,3 +109,6 @@ Fun fact to close, and a small confession: I am ending this article here because
 * [NIST, Accelerating Cryptographic Algorithm Transition, news, December 2026](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)
 * [NIST, Cryptographic Algorithm Transitions, updated 30 December 2026](https://csrc.nist.gov/projects/crypto-transitions)
 * [NIST, Cryptographic Algorithm Transition Timelines](https://csrc.nist.gov/projects/crypto-transitions/timelines)
+* [GitHub community discussion 214623, Support for ssh-mldsa44-ed25519, with Git Systems team reply](https://github.com/orgs/community/discussions/214623)
+* [OpenSSH 10.6 release notes, hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm](https://www.openssh.org/txt/release-10.6)
+* [GitHub Docs, Generating a new SSH key and adding it to the ssh-agent, ECDSA P-384](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
