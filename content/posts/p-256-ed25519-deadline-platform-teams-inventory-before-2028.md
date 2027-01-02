@@ -5,7 +5,7 @@ tags: ["cybersecurity", "cloud-native", "supply-chain-security", "compliance"]
 author: "Matteo Bisi"
 showToc: true
 TocOpen: false
-draft: true
+draft: false
 hidemeta: false
 comments: false
 description: "P-256 and Ed25519 are deprecated now and disallowed after 2027. What platform teams should inventory first: TLS, SSH, signing keys, mTLS and trust roots."
