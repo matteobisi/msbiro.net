@@ -102,6 +102,8 @@ I keep coming back to the same pattern on this blog. The technology exists, the 
 
 Fun fact to close, and a small confession: I tried to do the smallest item in my own inventory first. The SSH key I use from my Omarchy machine to log in to GitHub is, of course, Ed25519. Then came the reality check. The post-quantum key I would like, `ssh-mldsa44-ed25519`, a hybrid of ML-DSA-44 and Ed25519, exists in OpenSSH 10.6, but GitHub does not accept it yet for authentication or Git signing. GitHub's post-quantum SSH today is `mlkem768x25519-sha256` key exchange, which protects the session, not the signature that proves it is me. GitHub's Git Systems team says support is tracked, wanted and a priority, with technical limitations and no date. So my tiny personal migration lands exactly on this article's point: the inventory found the item, vendor readiness decides the timing. If I rotate now, the interim step is a classical ECDSA P-384 key, which is what GitHub's own SSH guide currently generates. The hybrid post-quantum key goes in when GitHub ships it. Smallest item in the inventory, same queue as everyone else.
 
+Update, 2 January 2027: same hybrid key, two different queues. GitLab already accepts `ssh-mldsa44-ed25519` since version 19.7, for push and pull over SSH and for commit signing, generated with OpenSSH 10.6 or later. On Self-Managed and Dedicated, administrators can forbid the key type, and it is not available in FIPS mode. GitHub is still tracking support with no date. Vendor readiness is not one date. It is a list, per vendor, which is why the inventory needs a vendor column, not just an algorithm column.
+
 ## Sources
 
 * [USG Follow-Up Joint Statement on Post-Quantum Cryptography, ODNI, ONCD, NSA, CISA and NIST, 30 December 2026](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/)
@@ -112,3 +114,4 @@ Fun fact to close, and a small confession: I tried to do the smallest item in my
 * [GitHub community discussion 214623, Support for ssh-mldsa44-ed25519, with Git Systems team reply](https://github.com/orgs/community/discussions/214623)
 * [OpenSSH 10.6 release notes, hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm](https://www.openssh.org/txt/release-10.6)
 * [GitHub Docs, Generating a new SSH key and adding it to the ssh-agent, ECDSA P-384](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+* [GitLab 19.7 release feature report, Post-quantum SSH keys](https://gitlab-com.gitlab.io/cs-tools/gitlab-cs-tools/what-is-new-since/?tab=features&minVersion=12_00&maxVersion=19_07)
